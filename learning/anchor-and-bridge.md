@@ -1,12 +1,12 @@
-# From Preskill to phase-drift capacity
+# From quantum information to phase-drift capacity and readout
 
 A sender wants to transmit an unknown quantum state through a phase that drifts between successive carriers. Each individual qubit sees a completely unknown phase, but nearby carriers share enough of that uncertainty to preserve relative information. The question is how efficiently a long train can use those correlations, and whether experiments on a few carriers reveal the resulting communication cost.
 
-This guide connects the selected educational source to the [scientific account](../science/README.md). The [30-milestone map](milestones.md) organizes the understanding targets; the proof pages remain the authoritative statements.
+The [30-milestone map](milestones.md) connects two educational sources to the [scientific account](../science/README.md). Preskill develops the coding framework. Watrous gives the tools for comparing measurements on a supplied state.
 
-## 1. Selected source and focused route
+## 1. Two focused readings
 
-The single educational anchor is **John Preskill, *Quantum Information*, Chapter 10: *Quantum Shannon Theory*, updated June 2025**. Use the [official author-hosted PDF](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf). The links below open relevant parts of that version. Page ranges refer to the chapter’s printed numbering.
+For coding, read **John Preskill, *Quantum Information*, Chapter 10, *Quantum Shannon Theory*, updated June 2025**. Use the [official author-hosted PDF](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf). The links below open relevant parts of that version. Page ranges refer to the chapter’s printed numbering.
 
 | Preskill sections | Printed pages | Connection to this project |
 |---|---:|---|
@@ -17,17 +17,21 @@ The single educational anchor is **John Preskill, *Quantum Information*, Chapter
 | [10.7.3](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=62) | 56–58 | Degradability and additivity for the finite channels used here. |
 | [10.9.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=81) | 75–76 | The unassisted coding step after independent blocks have been obtained. |
 
-These sections provide the information-theoretic framework. The phase-process identities, Gaussian environment estimate, Brownian-bridge converse, reset renewal argument, and finite-block capacity certificate are supplied by this repository. The [primary research references](../references/related-work.md) document their separate mathematical ingredients and antecedents.
+For readout, use **John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), 2018**. In the author’s manuscript, read §2.3 for measurements, §3.1 for binary state discrimination and §3.2 for fidelity. The four-slot calculation below uses all three ideas when extended to a train.
+
+These readings provide the information-theoretic framework. The phase-process identities, Gaussian environment estimate, Brownian-bridge converse, reset renewal argument, finite-block capacity certificate and weak-train readout bounds are supplied by this repository. The [primary research references](../references/related-work.md) document their separate mathematical ingredients and antecedents.
 
 ## 2. Translate notation and resources
 
-| In the anchor | In this repository | Meaning to preserve |
+| In the reading | In this repository | Meaning to preserve |
 |---|---|---|
 | Quantum entropy written as $H$ | Quantum entropy $S$; classical entropy $H$ | All are in bits. Binary entropy is $h_2$. |
 | Reference $R$, input $A$, output $B$, environment $E$ | The same system roles | A reference tests preservation of entanglement; it is not preshared assistance. |
 | Input-dependent coherent information | $I_c(\rho,\mathcal M)=S(\mathcal M(\rho))-S(\mathcal M^c(\rho))$ | The sign is receiver entropy minus environment entropy. |
 | Optimized coherent information $Q_1(\mathcal M)$ | $J(\mathcal M)=\max_\rho I_c(\rho,\mathcal M)$ | An optimization for a finite channel; its operational use still requires a coding argument. |
 | Repeated independent uses of one channel | $b$ independent uses of an $n$-carrier block channel | Each block costs $n$ physical slots, so block rates must be divided by $n$. |
+
+For two states $\rho,\sigma$, write $D=\lVert \rho-\sigma\rVert_1/2$ for trace distance and $F=\lVert \sqrt\rho\sqrt\sigma\rVert_1$ for root fidelity. Equal priors give optimal success $(1+D)/2$, and $D\le\sqrt{1-F^2}$. Keep the square in the last expression when comparing products of qubits.
 
 The temporal notation is specific to the project. Carrier $j$ acquires phase $\theta_j$, and the increments $\xi_j$ are independent. The phases themselves are correlated because each contains earlier increments. Brownian increments have variance $\kappa$; resets occur with probability $p$ per transition. These are different parameters from any similarly named example in the source.
 
@@ -85,7 +89,7 @@ Before transmission, independently twirl the total charge in each block. This op
 
 The reason is visible in the matrix elements. A surviving element has zero total ket-minus-bra charge in every block. Its suffix charge at a boundary is consequently zero, so increments outside a block cannot couple its surviving coherence to another block. Independence of the increments then factors the multiplier exactly. This holds even when the input is entangled across blocks.
 
-This identity is the bridge to the source’s independent-channel coding framework. At fixed noise and fixed block size $n$, an ordinary outer code uses the block channel $b$ times. Its coherent-information rate per block becomes a rate per physical carrier after division by $n$. The twirl is part of the allowed encoder; the physical phase process continues throughout the train.
+This identity is the bridge to Preskill’s independent-channel coding framework. At fixed noise and fixed block size $n$, an ordinary outer code uses the block channel $b$ times. Its coherent-information rate per block becomes a rate per physical carrier after division by $n$. The twirl is part of the allowed encoder; the physical phase process continues throughout the train.
 
 Keep the limits in this order: fix the noise and $n$, let the outer code length $b$ grow, then optimize over $n$. Only after defining capacity in this way is the weak-noise behavior studied. [Model Section 6](../science/model-and-blocking.md#6-consequence-for-coding) also handles a final incomplete block while counting every slot.
 
@@ -160,6 +164,20 @@ The [exact four-carrier optimum](../science/discrimination-and-depth.md#exact-fo
 
 Fixing a target discrimination error changes the question. At depth one the sender can prepare product inputs and the receiver can use singlet tests on early–late pairs. The probability of an observable phase change accumulates across the pairs, yielding a carrier count of order $\kappa^{-1/2}$. At higher depth the sender can prepare balanced superpositions whose different time distributions of excitations amplify gradual drift. The [fixed-error law](../science/discrimination-and-depth.md#fixed-error-resource-law) gives order $\max\left(\kappa^{-1/3},(\kappa d)^{-1/2}\right)$ at depth $d$, including the unrestricted scale $\kappa^{-1/3}$. The [lower bounds](../science/discrimination-and-depth.md#lower-bounds) compare each hypothesis with the same common-phase channel. The [probe constructions](../science/discrimination-and-depth.md#attaining-the-law) use no shared global phase reference.
 
+### What changes when the source supplies the qubits?
+
+Each slot now supplies $[I+\sqrt\kappa(X\cos\theta+Y\sin\theta)]/2$. There is no input choice or retained reference. Let $\Delta$ be the reset multiplier minus the Brownian multiplier on $|0011\rangle\langle1100|$. On four consecutive slots, $\Delta=e^{-3\kappa/2}-e^{-3\kappa}$. The four off-diagonal factors in the supplied product contribute $(\sqrt\kappa/2)^4=\kappa^2/16$. The difference of the averaged states therefore has eigenvalues $\pm\kappa^2\Delta/16$ and fourteen zeros. The optimal success is
+
+```math
+P_{\rm four}=\frac12+\frac{\kappa^2\Delta}{32}.
+```
+
+For a longer train, compare each trajectory to one that holds a single phase fixed. Two equatorial qubits separated by angle $u$ have $F^2=1-\kappa\sin^2(u/2)$. Multiplied across slots, this gives an upper bound on trace distance after averaging. With $N=\lfloor T/\kappa\rfloor$, using the first phase gives success at most $1/2+T/\sqrt8$. Using a middle phase shortens the total lag and gives $1/2+T/4$.
+
+Why is the actual advantage smaller for short windows? Every contribution through three sites cancels. In the difference of the averaged states, scaled by $2^N$, the leading term sums the four-site coherences over **all** $i\lt j\lt k\lt\ell$ with coefficient $3\kappa^3(k-j)/2$. The normalized trace $2^{-N}\mathrm{Tr}$ makes different site patterns orthogonal. This gives a cubic scale and a remainder of order $T^4$ in root mean square.
+
+First take $\kappa\downarrow0$ at fixed $T$, then $T\downarrow0$. The [weak-train proof](../science/weak-train.md) bounds the joint excess over guessing divided by $T^3$ from below by $1/(128\pi)$ in the lower limit. For immediate adaptive measurements with only classical memory, the upper limit is at most $1/(128\sqrt{10})$. Since $\pi\lt\sqrt{10}$, these bounds separate the receivers even without knowing either optimum. Both still need order $\kappa^{-1}$ slots at fixed error. Independently rotating the measurement axes in disjoint windows makes their statistics depend only on internal increments. This permits repetition on one continuous train.
+
 ### Growing the number of matched carriers
 
 For $m$ qubit carriers, a neutral ket-minus-bra difference is made of equally many $+1$ and $-1$ entries, with the remaining entries zero. A suffix charge can therefore have magnitude at most $\lfloor m/2\rfloor$. If two increment laws have the same harmonics of magnitudes $0$ through $r$ for each time gap, every matrix unit has the same multiplier through $2r+1$ selected carriers. Equality of the resulting channels also covers passive reference systems.
@@ -190,6 +208,6 @@ In the communication problem, the sender chooses the input and capacity counts l
 
 Use the [milestone map](milestones.md) to connect the local objects of phase rotations, charge sectors, entropy, and channel complements to the full result. The narrative then passes through exact blocking, the two Brownian bounds, reset segments, and the channel comparison. The [science overview](../science/README.md) gives a shorter route directly to the authoritative arguments.
 
-The final synthesis uses the same carrier interface to identify a noise law and estimate its communication cost. The Brownian/reset pair gives a complete example of the difference between exact distinguishability and reliable testing, including the role of input entanglement depth. The smooth pair shows that the selected-channel agreement can grow. The finite-block certificate explains what a fully characterized consecutive block still determines about the rate.
+The final synthesis uses the same carrier interface to identify a noise law and estimate its communication cost. The Brownian/reset pair separates three questions. When does a coherence first differ? How much can a chosen input amplify it? When the source fixes the input, how much can a joint receiver gain? The smooth pair shows that the selected-channel agreement can grow. The finite-block certificate explains what a fully characterized consecutive block still determines about the rate.
 
 The [verification guide](../verification/README.md) identifies the finite calculations that check the channel formulas and entropy estimates. Those calculations help expose algebraic mistakes at the tested sizes. The linked analytical arguments establish the universal statements.

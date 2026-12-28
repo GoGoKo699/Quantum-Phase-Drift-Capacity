@@ -55,6 +55,12 @@ N_\varepsilon(\kappa,d)
 
 The constants are uniform in $d$. Depth one requires order $\kappa^{-1/2}$ carriers. Unrestricted probes reach order $\kappa^{-1/3}$, and depth of order $\kappa^{-1/3}$ already attains that scale. The test uses one pass through a fixed train and permits joint readout. Depth limits the size of the entangled input groups, with any retained reference private to its group.
 
+## What if the source fixes the input?
+
+Suppose the source sends equatorial qubits of Bloch length $\sqrt{\kappa}$. For the same two noise laws, [the prescribed train](science/weak-train.md) requires order $1/\kappa$ slots for fixed error, even with joint readout. A four-quarter majority test and repetition suffice with immediate measurements.
+
+There is still a benefit to joint readout in short windows. For $N=\lfloor T/\kappa\rfloor$, first send $\kappa$ to zero, then $T$ to zero. Both optimal excesses over guessing are cubic in $T$. [Quantum Phase Noise Readout](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md) uses the uniform expansion here to prove a strict gap in the cubic coefficient against all immediate adaptive measurements.
+
 ## Read the science
 
 Start with the [scientific overview](science/README.md), or go directly to the question you need.
@@ -75,7 +81,7 @@ The [LLM reading guide](llms.txt) maps further questions to these same sources.
 
 ## Learn the argument
 
-The [learning route](learning/README.md) uses **Preskill's _Quantum Shannon Theory_, updated June 2025**, as its single educational anchor. The [source-to-project bridge](learning/anchor-and-bridge.md) connects entropy and channel capacity to the phase-noise model through a worked example and a notation guide.
+The [learning route](learning/README.md) uses Watrous's _The Theory of Quantum Information_ for the shared readout problem and retains Preskill's _Quantum Shannon Theory_ for coding. The [source-to-project bridge](learning/anchor-and-bridge.md) connects entropy and channel capacity to the phase-noise model through a worked example and a notation guide.
 
 The [30-milestone map](learning/milestones.md) develops 12 background targets and 18 targets through the project's arguments. The final milestones connect the Brownian/reset comparison to the growing-window construction, the finite-block capacity interval and the timestamped distillation example.
 
@@ -100,9 +106,10 @@ Square-root entropy flow under Brownian phase diffusion appears in Wiseman's las
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/check_phase_drift.py
+python3 verification/check_weak_train.py
 ```
 
-The script checks the finite channel identities, the diagnostics at both window sizes, the signed Fourier stencil, Gaussian entropy bounds, Brownian-bridge moments and the analytic integral constant. [Verification details](verification/README.md) state the tested sizes, output and limits.
+The second script checks weak trains against direct state matrices. The first checks the finite channel identities, the diagnostics at both window sizes, the signed Fourier stencil, Gaussian entropy bounds, Brownian-bridge moments and the analytic integral constant. [Verification details](verification/README.md) state the tested sizes, output and limits.
 
 ## Purpose and contact
 
