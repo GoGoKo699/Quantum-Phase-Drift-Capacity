@@ -31,7 +31,7 @@ These readings provide the information-theoretic framework. The phase-process id
 | Optimized coherent information $Q_1(\mathcal M)$ | $J(\mathcal M)=\max_\rho I_c(\rho,\mathcal M)$ | An optimization for a finite channel; its operational use still requires a coding argument. |
 | Repeated independent uses of one channel | $b$ independent uses of an $n$-carrier block channel | Each block costs $n$ physical slots, so block rates must be divided by $n$. |
 
-For two states $\rho,\sigma$, write $D=\|\rho-\sigma\|_1/2$ for trace distance and $F=\|\sqrt\rho\sqrt\sigma\|_1$ for root fidelity. Equal priors give optimal success $(1+D)/2$, and $D\le\sqrt{1-F^2}$. Keep the square in the last expression when comparing products of qubits.
+For two states $\rho,\sigma$, write $D=\lVert \rho-\sigma\rVert_1/2$ for trace distance and $F=\lVert \sqrt\rho\sqrt\sigma\rVert_1$ for root fidelity. Equal priors give optimal success $(1+D)/2$, and $D\le\sqrt{1-F^2}$. Keep the square in the last expression when comparing products of qubits.
 
 The temporal notation is specific to the project. Carrier $j$ acquires phase $\theta_j$, and the increments $\xi_j$ are independent. The phases themselves are correlated because each contains earlier increments. Brownian increments have variance $\kappa$; resets occur with probability $p$ per transition. These are different parameters from any similarly named example in the source.
 

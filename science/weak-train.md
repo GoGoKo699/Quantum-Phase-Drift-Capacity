@@ -1,6 +1,6 @@
 # When the source supplies weak qubits
 
-[Chosen inputs](discrimination-and-depth.md) · [Charge paths](indistinguishability.md) · [Receiver comparison](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md)
+[Chosen inputs](discrimination-and-depth.md) · [Charge paths](indistinguishability.md) · [Receiver comparison](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/99d5f3b47e386052e5a1734c18b7d2b86da5a8f5/science/cubic.md)
 
 The two phase processes agree on every three slots. A fourth slot makes the second harmonic visible. What can a receiver do when the source fixes both the states and their decreasing polarization?
 
@@ -16,7 +16,7 @@ Here $`0\lt\kappa\le1`$. No input choice, purification, label, trajectory or sec
 
 For **both** classes the number of slots for any fixed error strictly between zero and one half is $`\Theta_\varepsilon(1/\kappa)`$. The depth-one law for freely chosen product probes has cost $`\Theta_\varepsilon(1/\sqrt\kappa)`$. Its full-visibility product construction spends a resource missing here.
 
-There is a finer distinction. Set $`N=\lfloor T/\kappa\rfloor`$, first let $`\kappa`$ tend to zero and then take $`T`$ small. In the limiting experiment optimal success has the form $`1/2+cT^3+O(T^4)`$. The [joint readout analysis](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md) proves
+There is a finer distinction. Set $`N=\lfloor T/\kappa\rfloor`$, first let $`\kappa`$ tend to zero and then take $`T`$ small. In the limiting experiment optimal success has the form $`1/2+cT^3+O(T^4)`$. The [joint readout analysis](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/99d5f3b47e386052e5a1734c18b7d2b86da5a8f5/science/cubic.md) proves
 
 ```math
 0\lt c_{\mathrm{imm}}\le\frac1{128\sqrt{10}}
@@ -95,4 +95,4 @@ Only quartets with one site per quarter survive. The diagonal of each $`W`$ in t
 
 Fix a sufficiently small positive $`T`$. For all sufficiently small $`\kappa`$ the probabilities of declaring reset differ by a positive constant between hypotheses. Repeat on consecutive windows, choosing an independent uniform equatorial axis per window and forgetting the angle. The [block twirl](model-and-blocking.md) makes these decisions independent conditional on the law. Threshold their frequency halfway between the two known probabilities. A constant number of windows depending on the target error suffices by concentration. The frozen-phase comparison supplies the matching lower order. No restart of the process is needed.
 
-[Finite checks](../verification/README.md) · [All overlapping quartets and adaptive limits](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md)
+[Finite checks](../verification/README.md) · [All overlapping quartets and adaptive limits](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/99d5f3b47e386052e5a1734c18b7d2b86da5a8f5/science/cubic.md)

@@ -94,7 +94,7 @@ Dependencies point to earlier milestones. M15–M22 develop Brownian drift and M
 
 **Central question.** How does the success criterion change when the receiver must identify the noise law?
 
-**Understanding target.** Describe entanglement transmission of an $M$-dimensional logical system through $N$ qubit slots. Interpret entanglement fidelity and the rate $(\log_2 M)/N$, and include pilots, dummy carriers, and arbitrary CPTP encoding in the resource count. For two supplied states with equal priors, derive the optimal success $1/2+\|\rho-\sigma\|_1/4$ from the positive and negative eigenspaces of their difference.
+**Understanding target.** Describe entanglement transmission of an $M$-dimensional logical system through $N$ qubit slots. Interpret entanglement fidelity and the rate $(\log_2 M)/N$, and include pilots, dummy carriers, and arbitrary CPTP encoding in the resource count. For two supplied states with equal priors, derive the optimal success $1/2+\lVert \rho-\sigma\rVert_1/4$ from the positive and negative eigenspaces of their difference.
 
 **Dependencies and story role.** M03 and M06. A physical noise model becomes a definite optimization problem.
 

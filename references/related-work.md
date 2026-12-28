@@ -134,7 +134,7 @@ The [growing-window theorem](../science/growing-diagnostics.md) extends the fixe
 
 ## Prescribed weak qubits
 
-[Quantum Phase Noise Readout](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/24592c97943908216cfb32895590dfad21e68069/science/model.md) studies fixed step laws and visibility tending to zero. Its chronological [effect bound](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/24592c97943908216cfb32895590dfad21e68069/science/converse.md) also applies to the leading score in a short train. The fixed-law limiting likelihood argument requires uniform mixing unavailable here. The [weak-train calculation](../science/weak-train.md) adapts this project's charge formula and frozen-phase comparison to prescribed states. The [receiver proof](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md) establishes the cubic separation.
+[Quantum Phase Noise Readout](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/24592c97943908216cfb32895590dfad21e68069/science/model.md) studies fixed step laws and visibility tending to zero. Its chronological [effect bound](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/24592c97943908216cfb32895590dfad21e68069/science/converse.md) also applies to the leading score in a short train. The fixed-law limiting likelihood argument requires uniform mixing unavailable here. The [weak-train calculation](../science/weak-train.md) adapts this project's charge formula and frozen-phase comparison to prescribed states. The [receiver proof](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/99d5f3b47e386052e5a1734c18b7d2b86da5a8f5/science/cubic.md) establishes the cubic separation.
 
 ## Reading for discrimination and coding
 
