@@ -1,21 +1,20 @@
 # A 30-milestone map of phase-drift capacity
 
-The starting point is one qubit whose phase is unknown. The question grows when many qubits experience related phases: what can survive in their relative coherences, what rate can a long code achieve, and what can a short experiment reveal about that rate?
+A qubit arrives with an unknown phase. Which relative coherences survive across many slots? How much can a long code transmit, and what can a receiver infer from a short train?
 
-This map has **exactly 30 milestones**. Each describes an understanding target and its place in that scientific story. The authoritative definitions and proofs remain in [the scientific account](../science/README.md); the map points to them instead of repeating their derivations.
+This map has **exactly 30 milestones**. Each links a question to the [scientific account](../science/README.md). The [bridge](anchor-and-bridge.md) works through a two-carrier code and a four-carrier test. The readings serve two roles.
 
-The single educational anchor is **John Preskill, *Quantum Information*, Chapter 10: *Quantum Shannon Theory*, updated June 2025** ([official PDF](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf)). Section numbers below refer to that version. The [anchor and bridge](anchor-and-bridge.md) translates its notation and assumptions, develops a small relational-encoding example, and identifies the additional arguments supplied by this project. A pointer to Preskill identifies the underlying information-theoretic idea. The linked project sources give the phase-channel results.
+- John Preskill's [*Quantum Shannon Theory*](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf), Chapter 10 of *Quantum Information*, updated June 2025, covers the entropy and coding framework.
+- John Watrous's [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), 2018, covers measurements, binary state discrimination and fidelity in §§2.3, 3.1 and 3.2 of the author’s manuscript.
 
 ## How the two phases fit together
 
 | Phase | Milestones | Progression |
 |---|---|---|
-| [Background and preliminaries](#background-and-preliminaries-m01m12) | M01–M12: 12 milestones | From a carrier and a relative coherence to correlated channels, entropy, coding resources, and a complete operational question. |
-| [Narrative and innovation](#narrative-and-innovation-m13m30) | M13–M30: 18 milestones | From exact coding blocks and two capacity laws to growing selected-channel agreement, its first witness, and absolute capacity certification. |
+| [Background and preliminaries](#background-and-preliminaries-m01m12) | M01–M12 (12 milestones) | From a carrier and a relative coherence to correlated channels, entropy, coding resources and receiver measurements. |
+| [Narrative and innovation](#narrative-and-innovation-m13m30) | M13–M30 (18 milestones) | From exact coding blocks and two capacity laws to matched channels, weak-qubit readout and absolute capacity certification. |
 
-The allocation gives the shared channel-and-entropy framework twelve milestones. Eighteen then develop the three connected parts of the contribution: the Brownian capacity law, the reset capacity law, and the comparison between short probes and long codes. Each phase ends by integrating its components. The map covers the project's main reasoning and scope; detailed estimates and specialist extensions remain in the scientific pages.
-
-Dependencies name earlier milestones only. They indicate which ideas a target uses, rather than a required reading of every preceding paragraph. Within the narrative, M15–M22 develop Brownian drift and M23–M27 develop resets; M28–M30 bring the branches together.
+Dependencies point to earlier milestones. M15–M22 develop Brownian drift and M23–M27 develop resets. M28–M30 bring the two branches together and compare the cost of testing with the cost of coding.
 
 ## Background and preliminaries (M01–M12)
 
@@ -23,13 +22,13 @@ Dependencies name earlier milestones only. They indicate which ideas a target us
 
 **Central question.** What does averaging an unknown phase do to a single qubit?
 
-**Understanding target.** Explain how the rotation $U(\theta)=\mathrm{diag}(1,e^{i\theta})$ preserves populations while changing coherence, and why a uniform phase removes the single-carrier off-diagonal terms. Distinguish an unknown rotation from loss of the physical carrier.
+**Understanding target.** Explain how the rotation $U(\theta)=\mathrm{diag}(1,e^{i\theta})$ preserves populations while changing coherence, and why a uniform phase removes the single-carrier off-diagonal terms. On a supplied equatorial qubit of Bloch length $\sqrt\kappa$, identify the off-diagonal magnitude $\sqrt\kappa/2$ before averaging.
 
 **Dependencies and story role.** No earlier milestone. This fixes the local physical action before introducing a train.
 
 **Conceptual connection.** A classical mixture of unitaries becomes a quantum channel when the phase record is inaccessible.
 
-**Source pointers.** Preskill §10.2.2 on mixing and entropy; [carrier model, §1](../science/model-and-blocking.md#1-one-qubit-in-each-carrier-slot), equations (M1)–(M3).
+**Source pointers.** Preskill §10.2.2 on mixing and entropy, [carrier model, §1](../science/model-and-blocking.md#1-one-qubit-in-each-carrier-slot) and [supplied states](../science/weak-train.md).
 
 ### M02. Relative coherence across two carriers
 
@@ -91,17 +90,17 @@ Dependencies name earlier milestones only. They indicate which ideas a target us
 
 **Source pointers.** Preskill §§10.7.1 and 10.7.3; [dephasing and its complement, §2.1](../science/brownian-capacity.md#21-generalized-dephasing-its-complement-and-diagonal-inputs), equations (B13)–(B14).
 
-### M07. What counts as successful quantum transmission
+### M07. What counts as success?
 
-**Central question.** What operational task does the capacity quantify?
+**Central question.** How does the success criterion change when the receiver must identify the noise law?
 
-**Understanding target.** Describe entanglement transmission of an $M$-dimensional logical system through $N$ qubit slots. Interpret entanglement fidelity and the rate $(\log_2 M)/N$, and include pilots, dummy carriers, and arbitrary CPTP encoding in the resource count.
+**Understanding target.** Describe entanglement transmission of an $M$-dimensional logical system through $N$ qubit slots. Interpret entanglement fidelity and the rate $(\log_2 M)/N$, and include pilots, dummy carriers, and arbitrary CPTP encoding in the resource count. For two supplied states with equal priors, derive the optimal success $1/2+\|\rho-\sigma\|_1/4$ from the positive and negative eigenspaces of their difference.
 
 **Dependencies and story role.** M03 and M06. A physical noise model becomes a definite optimization problem.
 
-**Conceptual connection.** Preserving a reference's entanglement tests the coherent action of the full code; it is more demanding than transmitting one chosen state or estimating a phase.
+**Conceptual connection.** Entanglement fidelity tests preservation of a quantum message. In state discrimination, root fidelity $F$ gives the upper bound $\sqrt{1-F^2}$ on trace distance.
 
-**Source pointers.** Preskill §§10.7.1–10.7.2; [operational capacity, §2](../science/model-and-blocking.md#2-operational-entanglement-transmission-capacity), equations (M6)–(M8).
+**Source pointers.** Preskill §§10.7.1–10.7.2, Watrous §§2.3, 3.1–3.2, [operational capacity, §2](../science/model-and-blocking.md#2-operational-entanglement-transmission-capacity) and [the worked bridge](anchor-and-bridge.md).
 
 ### M08. Coherent information links entropy to rate
 
@@ -111,7 +110,7 @@ Dependencies name earlier milestones only. They indicate which ideas a target us
 
 **Dependencies and story role.** M05–M07. This introduces the rate-producing quantity before deciding when a coding theorem applies.
 
-**Conceptual connection.** The anchor's independent-channel coding framework motivates an achievable bound, but applying it here requires a construction of independent effective blocks.
+**Conceptual connection.** Preskill's independent-channel coding framework motivates an achievable bound, but applying it here requires a construction of independent effective blocks.
 
 **Source pointers.** Preskill §§10.7.1–10.7.2 and 10.9.4; [coding consequence, §6](../science/model-and-blocking.md#6-consequence-for-coding), equations (M16)–(M17).
 
@@ -157,11 +156,11 @@ Dependencies name earlier milestones only. They indicate which ideas a target us
 
 **Understanding target.** Explain how completely dephasing single-carrier marginals can coexist with a high joint communication rate. State the common carrier budget, inaccessible noise record, allowed operations, and order of limits needed to compare Brownian drift with resets.
 
-**Dependencies and story role.** M01–M11. This closes the background phase with the complete problem rather than another isolated prerequisite.
+**Dependencies and story role.** M01–M11. This closes the background phase by specifying which resources each experiment permits.
 
-**Conceptual connection.** A statement about a few selected slots and a statement about an optimal long code are different operational claims about the same process. The remaining milestones establish and connect both.
+**Conceptual connection.** A sender may choose a probe when testing a channel. In the weak-train experiment the source fixes the qubits. A joint receiver can store them, while an immediate receiver can condition the next measurement only on classical data.
 
-**Source pointers.** Preskill §§10.7.1–10.7.3; [operational capacity, §2](../science/model-and-blocking.md#2-operational-entanglement-transmission-capacity); [scientific interpretation](../science/README.md#physical-interpretation).
+**Source pointers.** Preskill §§10.7.1–10.7.3, Watrous §2.3, [operational capacity, §2](../science/model-and-blocking.md#2-operational-entanglement-transmission-capacity), [input entanglement depth](../science/discrimination-and-depth.md) and [the two receivers](../science/weak-train.md).
 
 ## Narrative and innovation (M13–M30)
 
@@ -361,22 +360,24 @@ Dependencies name earlier milestones only. They indicate which ideas a target us
 
 **Central question.** What is the first experiment that reaches the missing harmonic?
 
-**Understanding target.** Prepare the equal superposition of $0011$ and $1100$ for Brownian drift and resets, identify suffix charge two, and obtain the two sign-measurement probabilities. For the smooth pair use $0^{r+1}1^{r+1}$ and $1^{r+1}0^{r+1}$ on $2r+2$ consecutive carriers. Identify the one factor of charge $r+1$ and the common lower-charge factors.
+**Understanding target.** Identify charge two on $0011\leftrightarrow1100$. If $\Delta$ is the reset multiplier minus the Brownian multiplier, derive the success $1/2+\Delta/4$ for the balanced probe and $1/2+\kappa^2\Delta/32$ for four supplied weak qubits. For the smooth pair use $0^{r+1}1^{r+1}$ and $1^{r+1}0^{r+1}$ on $2r+2$ consecutive carriers. Identify the one factor of charge $r+1$ and the common lower-charge factors.
 
-**Dependencies and story role.** M02, M04, and M28. A realizable diagnostic gives the finite-slot equality an explicit boundary.
+**Dependencies and story role.** M02, M04, M07 and M28. A realizable diagnostic gives the finite-slot equality an explicit boundary.
 
 **Conceptual connection.** In the Brownian/reset comparison this is the only unordered pair with a suffix charge of magnitude two at four slots, and maximizing its coherence gives the exact four-carrier optimum. The higher-order construction identifies the first unequal channel for the smooth pair. Both experiments use charge-neutral coherences, so they need no shared global phase reference. At $r=1$ the same two strings specify a local test on the timestamped raw source.
 
-**Source pointers.** Preskill §10.6.1 for measurement distinguishability, [four-carrier diagnostic](../science/indistinguishability.md#2-four-carriers-provide-an-explicit-diagnostic), [its exact optimum](../science/discrimination-and-depth.md#exact-four-carrier-optimum), [the first differing carrier count for the smooth pair](../science/growing-diagnostics.md#3-the-first-differing-carrier-count), and [the local test on timestamped links](../science/timestamped-entanglement.md#the-first-distinguishing-herald-count).
+**Source pointers.** Watrous §3.1, [the supplied quartet](../science/weak-train.md), [four-carrier diagnostic](../science/indistinguishability.md#2-four-carriers-provide-an-explicit-diagnostic), [its exact optimum](../science/discrimination-and-depth.md#exact-four-carrier-optimum), [the first differing carrier count for the smooth pair](../science/growing-diagnostics.md#3-the-first-differing-carrier-count), and [the local test on timestamped links](../science/timestamped-entanglement.md#the-first-distinguishing-herald-count).
 
 ### M30. Synthesis of diagnostic cost and coding redundancy
 
-**Central question.** What can a fully characterized finite channel tell us about the communication redundancy?
+**Central question.** How do receiver memory and the choice of probe affect what we can learn about the noise and its coding cost?
 
-**Understanding target.** Use the smooth capacity bounds to explain why $(1-Q_{\mathrm A})/(1-Q_{\mathrm B})$ diverges when $r=o(\kappa^{-1/4}/\sqrt{\log_2(1/\kappa)})$, even though the number of matched carriers can grow. Use exact blocking, the finite phase key, and optimized coherent information to derive the absolute certificate $J(\mathcal N_n)/n\le Q\le [J(\mathcal N_n)+\log_2(n+1)]/n$. Compare the width of the certificate to the deficits it must resolve. In the timestamped example, explain how the same harmonic match leaves the leading clean-stream distillation loss unresolved.
+**Understanding target.** For the supplied weak qubits, take $N=\lfloor T/\kappa\rfloor$ and let $\kappa$ tend to zero at fixed $T$, then let $T$ tend to zero. Explain why the common-phase comparison bounds excess success by $T/4$ and why summing all overlapping quartets reveals a $T^3$ signal. Divide the excess by $T^3$. Explain why a joint lower limit of at least $1/(128\pi)$ beats an immediate adaptive upper limit of at most $1/(128\sqrt{10})$.
+
+Use the smooth capacity bounds to explain why $(1-Q_{\mathrm A})/(1-Q_{\mathrm B})$ diverges when $r=o(\kappa^{-1/4}/\sqrt{\log_2(1/\kappa)})$, even though the number of matched carriers can grow. Use exact blocking, the finite phase key, and optimized coherent information to derive the absolute certificate $J(\mathcal N_n)/n\le Q\le [J(\mathcal N_n)+\log_2(n+1)]/n$. Compare the width of the certificate to the deficits it must resolve. In the timestamped example, explain how the same harmonic match leaves the leading clean-stream distillation loss unresolved.
 
 **Dependencies and story role.** M12–M14, M22, and M27–M29. This connects the operational coding rate with the information available from small diagnostics.
 
-**Conceptual connection.** Equal consecutive block channels give the same absolute capacity certificate. Its width can exceed the deficit itself, leaving the leading redundancy unresolved. In the Brownian/reset example the first unequal channel appears at four carriers, while reliable hypothesis testing at fixed error costs order $\kappa^{-1/2}$ carriers at input depth one or $\kappa^{-1/3}$ with unrestricted depth. Joint readout is allowed in both cases.
+**Conceptual connection.** Equal consecutive block channels give the same absolute capacity certificate. Its width can exceed the deficit itself, leaving the leading redundancy unresolved. In the Brownian/reset example the first unequal channel appears at four carriers, while reliable hypothesis testing at fixed error costs order $\kappa^{-1/2}$ carriers at input depth one or $\kappa^{-1/3}$ with unrestricted depth. Both allow joint readout. With supplied weak qubits, averaging a fresh measurement angle in each disjoint window lets either receiver achieve fixed error in $\Theta(\kappa^{-1})$ slots.
 
-**Source pointers.** Preskill §§10.7 and 10.9.4 for the capacity framework, [original Brownian/reset capacity comparison](../science/indistinguishability.md#3-consequence-for-asymptotic-quantum-communication), [smooth capacity deficits](../science/growing-diagnostics.md#4-bounding-the-capacity-deficits), [finite-block capacity certificate](../science/growing-diagnostics.md#5-an-absolute-capacity-certificate-from-a-finite-channel), [Brownian/reset fixed-error resource law](../science/discrimination-and-depth.md#fixed-error-resource-law), and [Poisson distillation losses](../science/timestamped-entanglement.md#distillation-loss-for-a-poisson-stream).
+**Source pointers.** Preskill §§10.7 and 10.9.4, Watrous §§2.3, 3.1–3.2, [weak-train bounds](../science/weak-train.md), [original Brownian/reset capacity comparison](../science/indistinguishability.md#3-consequence-for-asymptotic-quantum-communication), [smooth capacity deficits](../science/growing-diagnostics.md#4-bounding-the-capacity-deficits), [finite-block capacity certificate](../science/growing-diagnostics.md#5-an-absolute-capacity-certificate-from-a-finite-channel), [Brownian/reset fixed-error resource law](../science/discrimination-and-depth.md#fixed-error-resource-law), and [Poisson distillation losses](../science/timestamped-entanglement.md#distillation-loss-for-a-poisson-stream).

@@ -114,3 +114,7 @@ The finite calculations can expose indexing, normalization, covariance, or entro
 No quantum code is simulated, no capacity curve is fitted, and no optimal leading coefficient is inferred. The Gaussian bound can exceed the input entropy for a small block without invalidating the inequality; such a bound need not furnish a positive achievable rate at that block size. The coefficient obtained from the integral belongs to an achievable upper bound on the Brownian deficit, not a claimed exact capacity coefficient.
 
 The capacity theorems first take train length to infinity at fixed positive noise and then study the small-noise limit. The discrimination theorem instead fixes a target error and bounds the train length needed as the noise weakens. Its finite checks exercise the ingredients at selected parameter values. The universal depth law and the arbitrary-receiver lower bounds follow from the analytic proofs.
+
+## Supplied weak qubits
+
+Run `python3 verification/check_weak_train.py` from the root with Python 3.10 or later and NumPy. The [script](check_weak_train.py) constructs the Brownian state from path covariance and enumerates reset patterns independently. It tests six quartet cases and fifteen short trains through eight sites, including common-phase distance bounds and the normalized remainder in [the expansion](../science/weak-train.md). Use `--output` with a filename for details. These finite calculations check the sign, scale and examples. The uniform tail estimate and asymptotic receiver comparison require the proofs.

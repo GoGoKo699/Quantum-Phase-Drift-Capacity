@@ -132,9 +132,15 @@ The [growing-window theorem](../science/growing-diagnostics.md) extends the fixe
 - **Coding for memory channels.** D. Kretschmann and R. F. Werner, *Quantum channels with memory*, [Phys. Rev. A 72, 062323 (2005)](https://doi.org/10.1103/PhysRevA.72.062323), give general coding results for forgetful channels. In the independent-increment phase train, exact charge twirls yield product blocks. A classical phase key bounds the coherent information lost in that factorization and gives an explicit finite-block absolute capacity interval.
 - **Local carrier dimension.** Lami and Wilde's [multimode result](#lw) and Huang, Lami and Wilde's bosonic sensing result above allow access to local Fock levels beyond the qubit subspace. The charge ceiling for one-pass qubit carriers sets the exact range of harmonics in the growing-window construction.
 
-## Educational anchor
+## Prescribed weak qubits
+
+[Quantum Phase Noise Readout](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/24592c97943908216cfb32895590dfad21e68069/science/model.md) studies fixed step laws and visibility tending to zero. Its chronological [effect bound](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/24592c97943908216cfb32895590dfad21e68069/science/converse.md) also applies to the leading score in a short train. The fixed-law limiting likelihood argument requires uniform mixing unavailable here. The [weak-train calculation](../science/weak-train.md) adapts this project's charge formula and frozen-phase comparison to prescribed states. The [receiver proof](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md) establishes the cubic separation.
+
+## Reading for discrimination and coding
+
+John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), 2018, §§2.3, 3.1 and 3.2. The measurement rules, binary discrimination theorem and fidelity inequalities support the shared readout problem.
 
 John Preskill, **Quantum Information, Chapter 10: Quantum Shannon Theory**, updated June 2025. [Official author-hosted PDF](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf).
 
-This is the single anchor for the [learning route](../learning/README.md). Its entropy and quantum-capacity framework is connected to the project's exact blocking, Gaussian entropy, bridge and renewal arguments in the [source-to-project bridge](../learning/anchor-and-bridge.md). The research citations above retain their roles in attribution and proof dependencies.
+This earlier source supports the coding part of the [learning route](../learning/README.md). Its entropy and quantum-capacity framework is connected to the project's exact blocking, Gaussian entropy, bridge and renewal arguments in the [source-to-project bridge](../learning/anchor-and-bridge.md). The research citations above retain their roles in attribution and proof dependencies.
 

@@ -1,30 +1,25 @@
 # Learning route
 
-The project asks why phase processes can give identical channels on a growing number of selected carriers while imposing different redundancy costs on a long quantum message. The learning route connects that question to the coding arguments, then shows what a fully characterized finite block can certify about capacity.
+A few carriers can give identical data under two phase laws even when those laws impose different coding costs. What can a short experiment tell us about a long message? The answer depends on which qubits the sender may prepare and which measurements the receiver can make.
 
-The single educational anchor is **John Preskill, _Quantum Information_, Chapter 10: _Quantum Shannon Theory_, updated June 2025**. The [official chapter](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf) supplies the quantum-information framework. The [anchor-to-project bridge](anchor-and-bridge.md) identifies the relevant sections, translates notation and assumptions, and explains the additional phase-process arguments supplied here.
+## A shared readout guide and the earlier coding route
 
-## Two connected phases
+- John Preskill’s [*Quantum Shannon Theory*](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf), Chapter 10 of *Quantum Information*, updated June 2025, connects entropy and coherent information to the capacity of a channel.
+- John Watrous’s [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), 2018, supplies the measurement, state discrimination and fidelity tools in §§2.3, 3.1 and 3.2 of the author’s manuscript.
 
-The [shared map contains exactly 30 milestones](milestones.md). Its allocation follows the scientific dependencies: the background joins local phase noise to operational channel capacity, and the narrative develops the two capacity laws before comparing their experimental signatures and testing costs.
+The [bridge](anchor-and-bridge.md) works through a two-carrier encoding and a four-carrier test. The [30 milestones](milestones.md) connect these examples to the proofs. Each includes a question, an understanding target, dependencies, a conceptual connection and sources.
 
 | Phase | Milestones | Progression |
 |---|---|---|
-| Background and preliminaries | M01–M12 | A qubit coherence and an unknown phase lead to charge sectors, channels, entropy, coherent information, and the common coding problem. |
-| Narrative and innovation | M13–M30 | Exact blocking leads to the Brownian and reset bounds, the first distinguishing tests, a growing family of matched diagnostics, an absolute finite-block capacity certificate, and an application to timestamped distillation. |
-
-Each milestone states a central question, an understanding target, dependencies, a conceptual connection and source pointers. The final target in each phase connects the preceding ideas. The map is a route to understanding the contribution; detailed derivations retain their authoritative homes in the scientific pages.
+| Background and preliminaries | M01–M12 | Follow a phase rotation into a correlated channel. Define the resources and success criteria for transmission and discrimination. |
+| Narrative and innovation | M13–M30 | Derive both capacity laws. Compare short diagnostics, the effect of receiver memory, a finite-block capacity certificate and timestamped distillation. |
 
 ## Where to begin
 
-Read the [bridge](anchor-and-bridge.md) for the physical setting and a small worked example, then follow the [milestone map](milestones.md). The selected Preskill sections can be read alongside the relevant milestones; the full chapter is not a prerequisite assignment.
+For **coding**, start with [exact blocking](../science/model-and-blocking.md), then follow the [Brownian](../science/brownian-capacity.md) and [reset](../science/reset-capacity.md) arguments. Every transmitted carrier counts. The long-train limit at fixed noise comes first.
 
-For a direct specialist route, use the [scientific overview](../science/README.md), followed by [the model and exact blocking](../science/model-and-blocking.md), [Brownian capacity](../science/brownian-capacity.md), [reset capacity](../science/reset-capacity.md), [the selected-slot comparison](../science/indistinguishability.md), [the discrimination and depth result](../science/discrimination-and-depth.md), and [the growing diagnostic and capacity certificate](../science/growing-diagnostics.md). The [reference account](../references/related-work.md) identifies inherited tools and the project's contribution. The [verification guide](../verification/README.md) connects finite calculations to the analytical proofs.
+For **hypothesis testing**, begin with [agreement through three slots](../science/indistinguishability.md). With [chosen inputs](../science/discrimination-and-depth.md), entanglement depth limits preparation. With [supplied weak qubits](../science/weak-train.md), preparation is fixed. Compare a joint measurement with a receiver that measures each carrier on arrival and keeps only classical data. For the short-window comparison, take $N=\lfloor T/\kappa\rfloor$, let $\kappa$ tend to zero at fixed $T$, then let $T$ tend to zero.
 
-The [timestamped example](../science/timestamped-entanglement.md) uses the same finite channel identity to compare the distillation losses of clean herald streams at a fixed Poisson intensity.
-
-## Keep the operational question in view
-
-Every transmitted qubit counts, including any carrier used as a pilot or padding. The noise trajectory is unavailable to the actual code. The oscillator environment and the enhanced channels in converse proofs are mathematical constructions. For capacity, the long-train limit at unit cadence precedes weak-noise asymptotics. In the smooth comparison, all channels through $2r+1$ fixed selected carriers agree at arbitrary positive real gaps, and a $2r+2$-carrier coherence distinguishes the two laws. That boundary concerns exact channel identity. The fixed-error discrimination and input-depth law is for the Brownian/reset pair.
+For **what a finite experiment certifies**, see the [growing window](../science/growing-diagnostics.md) and [timestamped links](../science/timestamped-entanglement.md). The [related work](../references/related-work.md) traces the ingredients. The [verification guide](../verification/README.md) describes reproducible finite checks.
 
 [Repository overview](../README.md) · [Scientific account](../science/README.md) · [Anchor and bridge](anchor-and-bridge.md) · [30 milestones](milestones.md)
