@@ -32,7 +32,7 @@ Write $g(z)=(z+1)\log_2(z+1)-z\log_2 z$ with $g(0)=0$, and put $F(v)=g((\sqrt{1+
  =\frac{\pi}{4\ln 2}.
 ```
 
-For resets, the [pattern and charge bound](reset-capacity.md) gives $s_{\rm R}\le h_2(p)+p\,\mathbb E H(\mathrm{Bin}(G,1/2))$ with geometric run length G and binary entropy $h_2$. This is at most $h_2(p)+p\log_2(1+1/p)$ by concavity. Conversely, (M17) in [exact blocking](model-and-blocking.md#6-consequence-for-coding) gives $Q\ge 1-S(\rho_n)/n$ for each n by the same complementary-state identity. The reset converse (R5)–(R6) gives the matching order from $s_{\rm R}\ge 1-Q_{\rm R}$. This direction alone cannot produce a low-energy circuit.
+For resets, the [pattern and charge bound](reset-capacity.md) gives $s_{\rm R}\le h_2(p)+p\mathbb{E} H(\mathrm{Bin}(G,1/2))$ with geometric run length G and binary entropy $h_2$. This is at most $h_2(p)+p\log_2(1+1/p)$ by concavity. Conversely, (M17) in [exact blocking](model-and-blocking.md#6-consequence-for-coding) gives $Q\ge 1-S(\rho_n)/n$ for each n by the same complementary-state identity. The reset converse (R5)–(R6) gives the matching order from $s_{\rm R}\ge 1-Q_{\rm R}$. This direction alone cannot produce a low-energy circuit.
 
 ## Brownian lower bound from independent bridges
 
