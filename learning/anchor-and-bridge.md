@@ -204,6 +204,12 @@ For the smooth pair at $r=1$, replace the chosen qubit input with the clean enta
 
 In the communication problem, the sender chooses the input and capacity counts logical qubits per transmitted qubit. In the Poisson source problem, the raw states are supplied and the parties distill ebits per unit time. For clean raw links the block has a uniform local marginal, so its hashing yield is the click count minus the joint entropy. Brownian bridges and rare jump parities give different entropy losses per unit time, even though the small timestamped blocks agree. [Poisson distillation proof](https://github.com/GoGoKo699/Quantum-Timestamped-Entanglement/blob/main/science/matched-phase-diagnostics.md)
 
+### From phase averaging to a unit of energy
+
+In [Watrous's manuscript](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf), Theorem 5.24 in §5.2.2 bounds joint entropy by the sum of marginal entropies. Proposition 7.1 in §7.1 identifies the permutation average as the symmetric projector. These tools apply at different steps. A symmetric block can be compressed into vacuum and single excitations. The entropy of an entire phase mixture limits how many excitations any compression can remove.
+
+For a two-step bridge of variance κ per step, the single interior phase has variance κ/2. Its coherence relative to the diagonal is $e^{-\kappa/4}$ and its eigenvalues are $(1\pm e^{-\kappa/4})/2$. The smaller eigenvalue is the least possible excitation for this isolated spin. In a long train the entropy bound applies after every global rotation as well. The [bridge modes](../science/pure-train.md) convert it to a bound per site. The phase at either endpoint remains hidden. At the work stage there is no encoder or receiver with fresh memory.
+
 ## 8. A connected reading path
 
 Use the [milestone map](milestones.md) to connect the local objects of phase rotations, charge sectors, entropy, and channel complements to the full result. The narrative then passes through exact blocking, the two Brownian bounds, reset segments, and the channel comparison. The [science overview](../science/README.md) gives a shorter route directly to the authoritative arguments.

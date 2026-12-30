@@ -61,6 +61,12 @@ Suppose the source sends equatorial qubits of Bloch length $\sqrt{\kappa}$. For 
 
 There is still a benefit to joint readout in short windows. For $N=\lfloor T/\kappa\rfloor$, first send $\kappa$ to zero, then $T$ to zero. Both optimal excesses over guessing are cubic in $T$. [Quantum Phase Noise Readout](https://github.com/GoGoKo699/Quantum-Phase-Noise-Readout/blob/main/science/cubic.md) uses the uniform expansion here to prove a strict gap in the cubic coefficient against all immediate adaptive measurements.
 
+## What if the train powers a work circuit?
+
+Now every conditional spin is pure and the noise law is known. With a hidden Brownian path the [entropy per spin](science/pure-train.md) is asymptotic to $(\pi/4)\sqrt{\kappa}$ in nats. Even an unrestricted unitary leaves mean energy per spin asymptotic to $(\pi/2)\sqrt{\kappa}/\ln(1/\kappa)$ at optimum, in units of one excitation.
+
+At depth proportional to $\kappa^{-2/3}$ on an open line, [Phase-Blind Work Extraction](https://github.com/GoGoKo699/Phase-Blind-Work-Extraction/blob/2b18010d0cb118e134ba4a7948cd555ff0709108/science/hidden-cuts.md) proves that matched resets leave only $\Theta(\kappa^{2/3})$ energy per spin at optimum. Its circuit covers every one-cut input without learning the cut. Here depth counts layers of discharge gates. The coefficient for fixed-input entropy leaves the optimized communication coefficient open.
+
 ## Read the science
 
 Start with the [scientific overview](science/README.md), or go directly to the question you need.
@@ -74,6 +80,7 @@ Start with the [scientific overview](science/README.md), or go directly to the q
 | Can exact agreement persist for a growing number of carriers, and what does a finite block certify? | [Growing diagnostic window](science/growing-diagnostics.md) |
 | How does the matched phase pair affect a Poisson stream of heralded links? | [Timestamped entanglement](science/timestamped-entanglement.md) |
 | How many carriers and how much input entanglement give a fixed error? | [Discrimination and entanglement depth](science/discrimination-and-depth.md) |
+| How much energy survives a unitary on a supplied pure train? | [Entropy and discharge](science/pure-train.md) |
 | Which ingredients are inherited, and what is the specific addition? | [Related work and references](references/related-work.md) |
 | How can the finite algebraic and entropy checks be reproduced? | [Verification](verification/README.md) |
 
@@ -81,9 +88,9 @@ The [LLM reading guide](llms.txt) maps further questions to these same sources.
 
 ## Learn the argument
 
-The [learning route](learning/README.md) uses Watrous's _The Theory of Quantum Information_ for the shared readout problem and retains Preskill's _Quantum Shannon Theory_ for coding. The [source-to-project bridge](learning/anchor-and-bridge.md) connects entropy and channel capacity to the phase-noise model through a worked example and a notation guide.
+The [learning route](learning/README.md) uses Watrous's _The Theory of Quantum Information_ for readout, entropy and permutation symmetry and retains Preskill's _Quantum Shannon Theory_ for coding. The [source-to-project bridge](learning/anchor-and-bridge.md) connects entropy and channel capacity to the phase-noise model through a worked example and a notation guide.
 
-The [30-milestone map](learning/milestones.md) develops 12 background targets and 18 targets through the project's arguments. The final milestones connect the Brownian/reset comparison to the growing-window construction, the finite-block capacity interval and the timestamped distillation example.
+The [30-milestone map](learning/milestones.md) develops 12 background targets and 18 targets through the project's arguments. The final milestones connect the Brownian/reset comparison to the growing-window construction, the finite-block capacity interval, timestamped distillation and the energy cost of a hidden trajectory.
 
 ## How the bounds work
 

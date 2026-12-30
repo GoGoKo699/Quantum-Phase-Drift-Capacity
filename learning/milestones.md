@@ -368,13 +368,15 @@ Dependencies point to earlier milestones. M15–M22 develop Brownian drift and M
 
 **Source pointers.** Watrous §3.1, [the supplied quartet](../science/weak-train.md), [four-carrier diagnostic](../science/indistinguishability.md#2-four-carriers-provide-an-explicit-diagnostic), [its exact optimum](../science/discrimination-and-depth.md#exact-four-carrier-optimum), [the first differing carrier count for the smooth pair](../science/growing-diagnostics.md#3-the-first-differing-carrier-count), and [the local test on timestamped links](../science/timestamped-entanglement.md#the-first-distinguishing-herald-count).
 
-### M30. Synthesis of diagnostic cost and coding redundancy
+### M30. What short diagnostics miss about coding and work
 
 **Central question.** How do receiver memory and the choice of probe affect what we can learn about the noise and its coding cost?
 
 **Understanding target.** For the supplied weak qubits, take $N=\lfloor T/\kappa\rfloor$ and let $\kappa$ tend to zero at fixed $T$, then let $T$ tend to zero. Explain why the common-phase comparison bounds excess success by $T/4$ and why summing all overlapping quartets reveals a $T^3$ signal. Divide the excess by $T^3$. Explain why a joint lower limit of at least $1/(128\pi)$ beats an immediate adaptive upper limit of at most $1/(128\sqrt{10})$.
 
 Use the smooth capacity bounds to explain why $(1-Q_{\mathrm A})/(1-Q_{\mathrm B})$ diverges when $r=o(\kappa^{-1/4}/\sqrt{\log_2(1/\kappa)})$, even though the number of matched carriers can grow. Use exact blocking, the finite phase key, and optimized coherent information to derive the absolute certificate $J(\mathcal N_n)/n\le Q\le [J(\mathcal N_n)+\log_2(n+1)]/n$. Compare the width of the certificate to the deficits it must resolve. In the timestamped example, explain how the same harmonic match leaves the leading clean-stream distillation loss unresolved.
+
+For pure inputs use Watrous §5.2.2 and §7.1 to explain the distinct roles of entropy and symmetry. Starting with the [two-step bridge](anchor-and-bridge.md#from-phase-averaging-to-a-unit-of-energy), derive the entropy bound for a path-independent discharge. Trace how finite sine modes fix the [Brownian coefficient](../science/pure-train.md) and why independent block sorting leaves the gate depth unresolved. Compare with the circuit that handles a hidden cut.
 
 **Dependencies and story role.** M12–M14, M22, and M27–M29. This connects the operational coding rate with the information available from small diagnostics.
 

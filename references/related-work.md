@@ -144,3 +144,8 @@ John Preskill, **Quantum Information, Chapter 10: Quantum Shannon Theory**, upda
 
 This earlier source supports the coding part of the [learning route](../learning/README.md). Its entropy and quantum-capacity framework is connected to the project's exact blocking, Gaussian entropy, bridge and renewal arguments in the [source-to-project bridge](../learning/anchor-and-bridge.md). The research citations above retain their roles in attribution and proof dependencies.
 
+## Energy of a supplied pure train
+
+The [pure-train theorem](../science/pure-train.md) uses the bridge and complementary spectrum from the Brownian capacity proof. The [laser entropy lower bound](https://github.com/GoGoKo699/Laser-von-Neumann-Entropy/blob/4f7c3672f3c996c2138657f32dfe2b52ac3d08c7/science/entropy-lower-bound.md) supplies the finite-mode limiting method. Here a discrete Dirichlet covariance and independent fair bits set the qubit coefficient. The asymptotic passive sorting argument for independent copies is due to [R. Alicki and M. Fannes](https://arxiv.org/abs/1211.1209). Exact charge twirling and a deterministic choice of rotations let us use it for one correlated train.
+
+[Phase-Blind Work Extraction](https://github.com/GoGoKo699/Phase-Blind-Work-Extraction/blob/2b18010d0cb118e134ba4a7948cd555ff0709108/science/hidden-cuts.md) supplies the line-depth converse and reversible handling of unknown cuts. Its circuit uses no endpoint phases, reset record or auxiliary spins. The many-copy argument by itself gives no such circuit.
