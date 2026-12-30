@@ -5,14 +5,14 @@ A few carriers can give identical data under two phase laws even when those laws
 ## A shared readout guide and the earlier coding route
 
 - John Preskill’s [*Quantum Shannon Theory*](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf), Chapter 10 of *Quantum Information*, updated June 2025, connects entropy and coherent information to the capacity of a channel.
-- John Watrous’s [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), 2018, supplies the measurement, state discrimination and fidelity tools in §§2.3, 3.1 and 3.2 of the author’s manuscript.
+- John Watrous’s [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), 2018, covers readout in §§2.3, 3.1 and 3.2. For [discharge](../science/pure-train.md) use §5.2.2 on entropy and §7.1 on symmetric vectors.
 
 The [bridge](anchor-and-bridge.md) works through a two-carrier encoding and a four-carrier test. The [30 milestones](milestones.md) connect these examples to the proofs. Each includes a question, an understanding target, dependencies, a conceptual connection and sources.
 
 | Phase | Milestones | Progression |
 |---|---|---|
 | Background and preliminaries | M01–M12 | Follow a phase rotation into a correlated channel. Define the resources and success criteria for transmission and discrimination. |
-| Narrative and innovation | M13–M30 | Derive both capacity laws. Compare short diagnostics, the effect of receiver memory, a finite-block capacity certificate and timestamped distillation. |
+| Narrative and innovation | M13–M30 | Derive both capacity laws. Compare short diagnostics, the effect of receiver memory, a finite-block capacity certificate, timestamped distillation and residual energy. |
 
 ## Where to begin
 

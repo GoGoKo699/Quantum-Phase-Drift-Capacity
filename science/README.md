@@ -12,6 +12,7 @@ Every single-carrier marginal in this model is completely dephasing. Temporal co
 6. [Growing diagnostic window](growing-diagnostics.md) constructs two smooth phase processes with exactly matched channels through $2r+1$ carriers, a first difference at $2r+2$, and parametrically different capacity deficits. It also bounds the absolute capacity using the optimized coherent information of any finite block in the independent-increment model.
 7. [Timestamped entanglement](timestamped-entanglement.md) identifies the finite-source diagnostic and the long-stream distillation consequence for the smooth pair at $r=1$.
 8. [Supplied weak qubits](weak-train.md) gives a common-phase bound, the uniform four-site expansion and the fixed-error cost when the source chooses the input.
+9. [Pure equatorial trains](pure-train.md) proves the sharp Brownian entropy coefficient, the unrestricted energy formula and the comparison with a local reset circuit.
 
 The [related-work account](../references/related-work.md) separates standard tools and model ancestors from this specific consequence. [Reproduction checks](../verification/README.md) provide finite diagnostics of the load-bearing identities.
 

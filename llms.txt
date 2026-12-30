@@ -16,6 +16,8 @@ Use the authoritative topic pages for exact claims. The learning bridge explains
 - Prescribed inputs in science/weak-train.md give fixed-error cost of order 1/kappa for visibility sqrt(kappa). Joint and immediate tests separate at cubic order in scaled time. Run verification/check_weak_train.py for the finite checks.
 - Timestamped distillation: science/timestamped-entanglement.md specializes the smooth match to r=1 and identifies the link-state correspondence, the four-herald test, and the clean Poisson distillation-rate separation.
 
+- For pure conditioned spins with a known law, science/pure-train.md gives the sharp Brownian entropy rate and unrestricted discharge benchmark. The local reset construction is in Phase-Blind-Work-Extraction. Run verification/check_energy.py for finite spectral checks.
+
 ## Preserve the scientific distinctions
 
 Every physical carrier counts, including pilots and padding. Capacity takes the train-length limit at fixed cadence and fixed noise before the small-noise limit. The phase trajectory is hidden. A passive reference is allowed for the selected-carrier channel comparisons. The fixed-error discrimination law concerns the specified Brownian and uniform-reset pair with known matched parameters. Depth constrains preparation groups and their private references, and joint receiver measurements are allowed. The growing-window witness gives a first distinct subchannel and does not establish the repetition cost of distinguishing the new pair. The absolute capacity interval uses a finite optimization whose efficiency is unspecified. Exact leading capacity coefficients and the optimal carrier threshold for relative redundancy estimation remain open.

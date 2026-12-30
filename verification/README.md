@@ -118,3 +118,11 @@ The capacity theorems first take train length to infinity at fixed positive nois
 ## Supplied weak qubits
 
 Run `python3 verification/check_weak_train.py` from the root with Python 3.10 or later and NumPy. The [script](check_weak_train.py) constructs the Brownian state from path covariance and enumerates reset patterns independently. It tests six quartet cases and fifteen short trains through eight sites, including common-phase distance bounds and the normalized remainder in [the expansion](../science/weak-train.md). Use `--output` with a filename for details. These finite calculations check the sign, scale and examples. The uniform tail estimate and asymptotic receiver comparison require the proofs.
+
+## Pure equatorial trains and residual energy
+
+Run `python3 verification/check_energy.py` from the repository root with NumPy and SciPy. The [script](check_energy.py) prints five cases as JSON. These checks are separate from the 118 recorded cases above.
+
+For bridge lengths $L=2,3,4,6,8$, the script compares the Gaussian phase average with a coherent-state Gram matrix assembled in sine modes. At $L=2$ and $\kappa=1/4$, the two eigenvalues must agree with $(1\pm e^{-1/16})/2$ to absolute error below $10^{-12}$. It checks the modal covariance, the entropy increase when adding modes and the bridge entropy lower bound for full Brownian trains.
+
+For both laws the script diagonalizes stationary trains of five to eight spins and pairs decreasing probabilities with increasing excitation counts. It checks the purity and binary-entropy bounds to $10^{-10}$ and independently evaluates the fixed-input entropy coefficient by quadrature over $-40\le\ln u\le40$. The finite sorting calculation allows unrestricted unitaries. The large-train limit, Gaussian limit and circuit depth require separate proofs. The fixed-input coefficient does not determine the optimal channel-capacity coefficient.
